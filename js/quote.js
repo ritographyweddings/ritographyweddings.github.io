@@ -67,7 +67,7 @@ function renderDays(){
     const L=document.createElement('div');L.style.marginTop='4px';const edit=!d.extra||d.mode==='custom';
     [['p','Photographers',RATE.photo],['v','Cinematographers',RATE.video],['a','Assistants',RATE.asst]].forEach(([k,n,pr])=>{
       if(edit)L.appendChild(line(n,inr(pr)+' each',stepper(()=>d[k],x=>d[k]=x)));
-      else if(d[k])L.appendChild(line(n,inr(pr)+' each',Object.assign(document.createElement('b'),{textContent:d[k],style:'font:700 1.3rem var(--num);padding-right:14px'})))});
+      else if(d[k])L.appendChild(line(n,inr(pr)+' each',Object.assign(document.createElement('b'),{textContent:d[k],style:'font:400 1.3rem var(--num);padding-right:14px'})))});
     L.appendChild(line('Drone',inr(RATE.drone)+' for the day',toggle(()=>d.drone,x=>d.drone=x)));
     c.appendChild(L);box.appendChild(c)});
   const ch=$('dayChips');ch.innerHTML='';
