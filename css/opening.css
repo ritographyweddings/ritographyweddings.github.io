@@ -1,0 +1,25 @@
+/* Opening act: the New Year card's camera, in the site's red. Shown only while <html> has .act */
+#act{display:none}
+.act #act{display:block;position:fixed;inset:0;z-index:90;overflow:hidden;cursor:pointer;background:var(--red);color:var(--paper);--u:min(1vw,.6vh);transition:opacity .2s .25s;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+@supports(height:1svh){.act #act{--u:min(1vw,.6svh)}}
+.act,.act body{overflow:hidden}
+#act::before{content:"";position:absolute;left:50%;top:46%;width:240vmax;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(#bd131b 0 7.5deg,#0000 0 15deg);animation:spin 90s linear infinite}
+#cam{position:absolute;left:50%;top:46%;max-width:none;width:calc(96*var(--u));height:calc(83.2*var(--u));translate:-50% -50%;overflow:visible;filter:drop-shadow(calc(1.6*var(--u)) calc(1.8*var(--u)) 0 #0004)}
+#cam .c-body{animation:camrock 3s ease-in-out infinite alternate;transform-box:view-box;transform-origin:150px 130px}
+#cam .c-btn{transition:transform .1s;transform-box:view-box}.shut #cam .c-btn{transform:translateY(9px)}
+#cam .c-fl{opacity:0}.shut #cam .c-fl{opacity:1}
+#act.go{opacity:0;pointer-events:none}
+.go #cam{transform:scale(13);transition:transform .45s cubic-bezier(.6,0,.9,.6);filter:none}
+.go #cam .c-body{animation:none}
+#act .tk{position:absolute;left:50%;top:calc(46% + 50*var(--u));translate:-50% 0;font-size:clamp(1.3rem,calc(7*var(--u)),2.3rem);animation:nudge 1.4s ease-in-out infinite}
+.go .tk,.go .hud{opacity:0}
+.hud{position:absolute;inset:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));font:700 1.05rem/1 var(--num)}
+.hud i{position:absolute;width:34px;height:34px;border:solid var(--paper);border-width:3px 0 0 3px}
+.hud i:nth-child(1){left:0;top:0}.hud i:nth-child(2){right:0;top:0;rotate:90deg}.hud i:nth-child(3){right:0;bottom:0;rotate:180deg}.hud i:nth-child(4){left:0;bottom:0;rotate:270deg}
+.hud span{position:absolute;bottom:16px;display:flex;align-items:center;gap:.4em}
+.rec{left:18px}.rec::before{content:"";width:.8em;height:.8em;border-radius:50%;background:var(--paper);animation:blink 1s steps(2) infinite}.tak{right:18px}
+#flash{position:fixed;inset:0;z-index:91;background:#fff;opacity:0;pointer-events:none}#flash.on{animation:white .5s ease-out}
+@keyframes camrock{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@keyframes nudge{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) scale(1.04)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes white{0%{opacity:1}100%{opacity:0}}
