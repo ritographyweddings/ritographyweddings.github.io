@@ -111,6 +111,13 @@ text-shadow:calc(var(--n)*0.75) calc(var(--n)*0.75) 0 var(--ex),calc(var(--n)*1.
  .hero .tks{flex-direction:column;align-items:stretch}
 }
 
+/* hero with the logo */
+.hero.lg .star{width:auto}
+.hero.lg .star .mark{display:block;width:min(82vw,calc(100svh - 400px));min-width:230px;aspect-ratio:1;height:auto;margin:auto;color:var(--paper);-webkit-mask-image:url(../img/logo-large.webp);mask-image:url(../img/logo-large.webp)}
+.hero.lg .star{filter:drop-shadow(3px 3px 0 var(--red-x)) drop-shadow(3px 3px 0 var(--red-x)) drop-shadow(3px 3px 0 var(--red-x))}
+.hero.lg h1{margin-top:-.16em}
+@media(min-width:900px) and (min-height:600px){.hero.lg{align-content:center}.hero.lg .star .mark{width:min(48vw,calc(100svh - 80px - 17vw))}.hero.lg h1{margin-top:-.2em;font-size:min(17vw,40svh)}}
+
 /* home: opening scene */
 .scene{display:grid;gap:34px;align-items:center}
 @media(min-width:860px){.scene{grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px}
