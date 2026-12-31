@@ -1,0 +1,21 @@
+# Upload one or more .zip files to the top of this repository and they are unpacked in place.
+name: Unpack website
+on:
+  push:
+    branches: [main]
+    paths: ['*.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for z in *.zip; do unzip -o -q "$z"; git rm -q --cached "$z"; rm "$z"; done
+          touch .nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Unpack website files"
+          git push
