@@ -3,7 +3,7 @@
 .act #act{display:block;position:fixed;inset:0;z-index:90;overflow:hidden;cursor:pointer;background:var(--red);color:var(--paper);--u:min(1vw,.6vh);transition:opacity .2s .25s;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 @supports(height:1svh){.act #act{--u:min(1vw,.6svh)}}
 .act,.act body{overflow:hidden}
-#act::before{content:"";position:absolute;left:50%;top:46%;width:240vmax;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(#bd131b 0 7.5deg,#0000 0 15deg);animation:spin 90s linear infinite}
+#act::before{content:"";position:absolute;left:50%;top:46%;width:240vmax;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(#821821 0 7.5deg,#0000 0 15deg);animation:spin 90s linear infinite}
 #cam{position:absolute;left:50%;top:46%;max-width:none;width:calc(96*var(--u));height:calc(83.2*var(--u));translate:-50% -50%;overflow:visible;filter:drop-shadow(calc(1.6*var(--u)) calc(1.8*var(--u)) 0 #0004)}
 #cam .c-body{animation:camrock 3s ease-in-out infinite alternate;transform-box:view-box;transform-origin:150px 130px}
 #cam .c-btn{transition:transform .1s;transform-box:view-box}.shut #cam .c-btn{transform:translateY(9px)}

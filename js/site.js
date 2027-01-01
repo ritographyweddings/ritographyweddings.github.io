@@ -28,7 +28,7 @@ const frame=(list,vid,title)=>{const f=document.createElement('iframe');
 qa('.cin').forEach(c=>{const L=JSON.parse(q('script',c).textContent),scr=q('.screen',c),pr=q('.prog',c),tabs=qa('.tabs button',c);let cur;
  const play=(p,v,n)=>scr.replaceChildren(frame(p.id,v,n||p.name));
  const pick=(i)=>{cur=L[i];c.classList.toggle('v',!!cur.v);tabs.forEach((t,k)=>t.setAttribute('aria-pressed',k===i));
-  scr.innerHTML='<button class="go" aria-label="Play '+cur.name+'">'+(cur.pic?'<img src="img/yt-'+cur.pic+'.webp" alt="">':coverSVG(cur.cover,cur.v))+'<span class="pl"></span></button>';q('.go',scr).onclick=()=>play(cur,cur.start);
+  scr.innerHTML='<button class="go" aria-label="Play '+cur.name+'">'+'<img src="img/yt-'+cur.pic+'.webp" alt="">'+'<span class="pl"></span></button>';q('.go',scr).onclick=()=>play(cur,cur.start);
   pr.innerHTML='<h3>'+cur.n+' videos in '+cur.name+'</h3><ol>'+cur.list.map(([v,t])=>'<li><button data-v="'+v+'"><img src="img/yt-'+v+'-s.webp" alt="" loading="lazy" decoding="async"><span>'+t.replace('&','&amp;')+'</span></button></li>').join('')+'</ol><a class="tl" target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list='+cur.id+'">Open on YouTube</a>';
   qa('button',pr).forEach(b=>b.onclick=()=>{qa('button',pr).forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','true');play(cur,b.dataset.v,b.textContent);scr.scrollIntoView({block:'nearest'})})};
  tabs.forEach((t,i)=>t.onclick=()=>pick(i));pick(+c.dataset.first||0)});
