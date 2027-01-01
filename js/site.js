@@ -6,6 +6,13 @@ q('#closeMenu').onclick=()=>menu.close();
 menu.addEventListener('close',()=>document.body.classList.remove('lock'));
 menu.addEventListener('click',e=>{if(e.target.closest('a'))menu.close()});
 
+/* floating tickets: tariffs once the visitor starts scrolling, gallery once Pick a Genre has gone by */
+const fab=q('#fab');
+if(fab){const hero=q('.hero'),gen=q('#genres');let seen=!gen,tick=0;
+ const upd=()=>{tick=0;fab.classList.toggle('on',scrollY>(hero?hero.offsetHeight*.45:140));
+  if(!seen&&gen.getBoundingClientRect().bottom<innerHeight*.75)seen=true;fab.classList.toggle('both',seen)};
+ addEventListener('scroll',()=>{tick=tick||requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()}
+
 /* photo viewer */
 const lb=q('#lb'),shots=qa('[data-full]');let at=0;
 if(lb&&shots.length){const im=q('img',lb);
