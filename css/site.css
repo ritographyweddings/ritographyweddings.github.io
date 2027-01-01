@@ -275,6 +275,23 @@ body.lock{overflow:hidden}
 .pwall li::before{content:"";position:absolute;left:50%;top:0;width:52%;height:36px;translate:-50% 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 36' preserveAspectRatio='none'%3E%3Cpath d='M0 36L50 5L100 36' fill='none' stroke='%23b9a78e' stroke-width='1.3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
 .pwall li::after{content:"";position:absolute;left:50%;top:0;width:9px;height:9px;translate:-50% 0;border-radius:50%;background:#e9dcc6;box-shadow:0 2px 3px #000a}
 .pwall a{display:block;position:relative}
-.pwall img{border:clamp(6px,1.9vw,11px) solid #fffdf8;border-radius:1px;box-shadow:0 1px 0 #0006,0 5px 8px -2px #0008,0 24px 30px -12px #000a}
+.pwall img{border:clamp(3px,.9vw,5px) solid #fffdf8;border-radius:1px;box-shadow:0 1px 0 #0006,0 5px 8px -2px #0008,0 24px 30px -12px #000a}
 @media(min-width:760px){.pwall{gap:64px 36px}}
-.rel .alb img{border:5px solid #fffdf8;border-radius:1px}
+.rel .alb img{border:3px solid #fffdf8;border-radius:1px}
+
+/* theatre wall: no two posters hang the same */
+.pwall li{transform-origin:50% 4px;transform:translateY(calc(var(--y,0)*var(--k,.55px))) rotate(var(--t,0deg)) scale(var(--s,1))}
+.pwall li:nth-child(12n+1){--t:-2.6deg;--y:0;--s:1}
+.pwall li:nth-child(12n+2){--t:1.7deg;--y:26;--s:0.94}
+.pwall li:nth-child(12n+3){--t:-1.1deg;--y:8;--s:1.03}
+.pwall li:nth-child(12n+4){--t:3.1deg;--y:34;--s:0.92}
+.pwall li:nth-child(12n+5){--t:2.2deg;--y:14;--s:0.95}
+.pwall li:nth-child(12n+6){--t:-3deg;--y:-6;--s:1.03}
+.pwall li:nth-child(12n+7){--t:1.3deg;--y:24;--s:0.93}
+.pwall li:nth-child(12n+8){--t:-1.8deg;--y:2;--s:1}
+.pwall li:nth-child(12n+9){--t:-1.4deg;--y:10;--s:1.02}
+.pwall li:nth-child(12n+10){--t:2.7deg;--y:30;--s:0.93}
+.pwall li:nth-child(12n+11){--t:-2.3deg;--y:-4;--s:0.97}
+.pwall li:nth-child(12n+12){--t:1.5deg;--y:18;--s:1.02}
+@media(min-width:760px){.pwall li{--k:1.25px}.pwall{row-gap:72px;padding-bottom:34px}}
+@media(max-width:759px){.pwall{padding:0 8px}}
